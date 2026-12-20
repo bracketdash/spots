@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Spots Helper</title>
+    <meta name="description" content="For the dice game Spots: tell it your dogs, the tricks in play and your buried dice, and it says which trick to do this turn, or whether to score instead." />
+    <meta name="theme-color" content="#28343f" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/playset@1/playset.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <script>try { document.documentElement.dataset.psTheme = localStorage.getItem("ps-theme") || "auto"; } catch (e) { document.documentElement.dataset.psTheme = "auto"; }</script>
+  </head>
+  <body>
+    <main class="ps-app">
+      <header class="ps-header">
+        <h1>Spots Helper</h1>
+        <div class="ps-header__tools">
+          <ps-help label="About this app">
+            <h2>About Spots</h2>
+            <p>Spots is a commercially available board game, so this is only a quick sketch of it. To play, you need the game itself and its rulebook.</p>
+            <h3>The game</h3>
+            <p>Spots is a push-your-luck dice game about dogs. Each dog card has spaces that want dice of certain numbers, and you fill them by rolling. A full dog is <b>scored</b>, and the first to score six dogs wins.</p>
+            <p>On your turn, you pick one of the face-up <b>tricks</b>, and each one rolls and places dice in its own way. Dice that don't fit a dog get <b>buried</b> in your yard, and if the buried dice add up to more than 7, you <b>bust</b>: your turn ends and the dice on your unscored dogs are lost. <b>Treats</b> let you reroll, and the paw prints on dogs you've scored make some tricks stronger.</p>
+            <h3>Where this helper helps</h3>
+            <p>The hard part of a turn is choosing a trick. This helper weighs every roll each trick could give, with your dogs, yard and treats as they are, and tells you which one to do, or whether to score your dogs instead, with tips on when to stop rolling and when to spend a treat.</p>
+          </ps-help>
+          <ps-theme-toggle></ps-theme-toggle>
+        </div>
+      </header>
+      <div class="ps-container ps-panes">
+        <div class="ps-pane">
+          <h2>Your dogs</h2>
+          <p class="note">Choose your unscored dogs, then tap each space that already has a die on it.</p>
+          <div id="dogs" class="dogs"></div>
+          <button type="button" class="add" id="add-dog" data-action="add-dog">+ Add a dog</button>
+          <p class="note paw-count" id="paw-count"></p>
+
+          <h2>Tricks</h2>
+          <p class="note">The six tricks in play. Flip one face down once it's been used.</p>
+          <div id="tricks" class="tricks"></div>
+        </div>
+
+        <div class="ps-pane">
+          <h2>Everything else</h2>
+          <div class="fields">
+            <label>Buried dice <select id="buried"></select></label>
+            <label>Spots buried <select id="yard"></select></label>
+            <label>Treats <select id="treats"></select></label>
+            <label>Scored dogs <select id="scored"></select></label>
+            <label class="wide">Top of the dog deck <select id="top"></select></label>
+          </div>
+
+          <p id="message" class="message" aria-live="polite"></p>
+
+          <div id="best" class="best" hidden></div>
+
+          <div class="minor">
+            <button type="button" data-action="reset">Start over</button>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/playset@1/playset.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/playset@1/plugins/utils/playset-utils.js"></script>
+    <script src="engine.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

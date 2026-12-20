@@ -1,0 +1,11 @@
+{
+  "name": "spots",
+  "private": true,
+  "description": "For the dice game Spots: tell it your dogs, the tricks in play and your buried dice, and it says which trick to do this turn, or whether to score instead.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "playset": "^1.1.0"
+  }
+}
