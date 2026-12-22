@@ -108,6 +108,12 @@ check('no Score move without a complete dog', !move(run({ dogs: [dog([3])], tric
   check('other tricks do not get that treat', !move(t, 'walk').bonus);
 }
 
+{
+  // One treat, one spot, one die: the tips count them as one.
+  const r = run({ dogs: [dog([6])], tricks: ['beg', 'chew', 'gobble', 'stay', 'playdead', 'rollover'], facedown: 1, yard: 6, buried: 1 });
+  check('tips say "1 treat", not "1 treats"', !r.moves.some(m => /\b1 (treats|spots|dice)\b/.test(m.tips.join(' '))), r.moves.map(m => m.tips));
+}
+
 // ---------- choosing dice ----------
 {
   // Fetch with two open 3s: one 3 fills 1; two to four 3s fill 2 (burying up to 6);
@@ -241,7 +247,7 @@ check('no Score move without a complete dog', !move(run({ dogs: [dog([3])], tric
 }
 {
   const r = run({ dogs: [dog([1, 2])], tricks: ['rollover'] });
-  check('Roll Over with nothing buried just offers the extra die', /0 buried dice/.test(move(r, 'rollover').tips[0]), move(r, 'rollover').tips);
+  check('Roll Over with nothing buried just offers the extra die', /no buried dice/.test(move(r, 'rollover').tips[0]), move(r, 'rollover').tips);
 }
 
 // ---------- the dog on top of the deck ----------

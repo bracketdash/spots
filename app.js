@@ -161,9 +161,9 @@
     if (!state.tricks.some(Boolean)) return 'Choose the tricks in play.';
     if (!choices().tricks.length) return 'Flip at least one trick face up.';
     if (state.buried === 0 && state.yard > 0) return 'Spots are buried, so set how many buried dice there are.';
-    if (state.yard < state.buried) return `${state.buried} buried dice show at least ${state.buried} spots.`;
+    if (state.yard < state.buried) return state.buried === 1 ? '1 buried die shows at least 1 spot.' : `${state.buried} buried dice show at least ${state.buried} spots.`;
     if (state.yard > state.buried * 6) return `${state.buried} buried ${state.buried === 1 ? 'die' : 'dice'} can't show ${state.yard} spots.`;
-    if (state.scored + state.dogs.length > MAX_DOGS) return 'You can only have 6 dog cards, scored and unscored.';
+    if (state.scored + state.dogs.filter(d => d.id).length > MAX_DOGS) return 'You can only have 6 dog cards, scored and unscored.';
     return null;
   }
 
@@ -282,8 +282,10 @@
     } else if (act === 'add-dog' && state.dogs.length < MAX_DOGS - state.scored) {
       state.dogs.push(blankDog());
       focus = `.dog-name[data-dog="${state.dogs.length - 1}"]`;
-    } else if (act === 'remove-dog') state.dogs.splice(+b.dataset.dog, 1);
-    else if (act === 'reset') state = fresh();
+    } else if (act === 'remove-dog') {
+      state.dogs.splice(+b.dataset.dog, 1);
+      focus = state.dogs.length ? `.dog-name[data-dog="${Math.min(+b.dataset.dog, state.dogs.length - 1)}"]` : '#add-dog';
+    } else if (act === 'reset') state = fresh();
     else return;
     save();
     render();

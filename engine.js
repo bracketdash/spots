@@ -93,7 +93,7 @@
 
   // ---------- dice outcomes ----------
   // Every way k dice can land, as counts per face [_, n1..n6] with its chance,
-  // and the dice those counts stand for: shared, logic/dice.js.
+  // and the dice those counts stand for: from Playset's utils plugin.
   const Dice = (root.Playset && root.Playset.dice) || require("playset/utils").dice;
   const outcomes = (k) => Dice.outcomes(k);
   const diceOf = (counts) => Dice.diceOf(counts);
@@ -512,6 +512,7 @@
     }
     return top;
   }
+  const treats = n => `${n} treat${n === 1 ? '' : 's'}`;
   function tips(id, s, ctx, solver) {
     const out = [];
     const open = [...new Set(s.dogs.flatMap(d => d.o))].sort();
@@ -533,12 +534,12 @@
     switch (id) {
       case 'score': out.push('Score every completed dog, then draw a new dog for each one.'); break;
       case 'howl': out.push(dogCount(s, ctx) < MAX_DOGS ? 'Draw the top dog, then roll 1 die.' : 'You already have 6 dogs, so just roll 1 die.'); break;
-      case 'rollover': out.push(`Reroll your ${s.n} buried ${s.n === 1 ? 'die' : 'dice'}; they start over, so your yard empties first.`); again('rollover', 'more', 'the extra die', true); break;
-      case 'beg': out.push(`Take ${1 + ctx.paws} treats.`); break;
-      case 'chew': out.push(`You'll go from ${s.t} to ${s.t * 2 + 1} treats.`); break;
-      case 'gobble': { const h = Math.max(0, ...s.dogs.flatMap(d => d.o)); out.push(`Take 7, return ${h}: you gain ${7 - h} treats.`); break; }
-      case 'stay': out.push(`Take ${ctx.facedown} treats.`); break;
-      case 'playdead': out.push(`Bury the die if your yard can take it (${BUST - s.y} spots of room) for treats; place it only if it finishes a dog.`); break;
+      case 'rollover': out.push(s.n ? `Reroll your ${s.n} buried ${s.n === 1 ? 'die; it starts' : 'dice; they start'} over, so your yard empties first.` : 'You have no buried dice to reroll.'); again('rollover', 'more', 'the extra die', true); break;
+      case 'beg': out.push(`Take ${treats(1 + ctx.paws)}.`); break;
+      case 'chew': out.push(`You'll go from ${s.t} to ${treats(s.t * 2 + 1)}.`); break;
+      case 'gobble': { const h = Math.max(0, ...s.dogs.flatMap(d => d.o)); out.push(`Take 7, return ${h}: you gain ${treats(7 - h)}.`); break; }
+      case 'stay': out.push(`Take ${treats(ctx.facedown)}.`); break;
+      case 'playdead': out.push(`Bury the die if your yard can take it (${BUST - s.y} spot${BUST - s.y === 1 ? '' : 's'} of room) for treats; place it only if it finishes a dog.`); break;
       case 'fetch': out.push('After rolling 8, keep the number that fills the most spaces without burying too much. If every number would bust you, name one that was not rolled.'); break;
       case 'guard': out.push(`Name ${bestStep(id, 'n', 0, 6, s, solver)}.`); break;
       case 'hunt': out.push(`Roll ${2 + ctx.paws} dice and keep the best 2 for your open spaces.`); break;
