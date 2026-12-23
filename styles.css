@@ -93,7 +93,7 @@ select { cursor: pointer; padding: 0 24px 0 6px; }
 }
 
 .flip[aria-pressed="true"] { background: var(--ps-surface-3); color: var(--ps-muted); }
-.slot.down select { background: var(--ps-surface-2); color: var(--ps-faint); text-decoration: line-through; }
+.slot.down select { background: var(--ps-surface-2); color: var(--ps-muted); text-decoration: line-through; }
 
 /* Each trick's color, as a stripe down the left of its menu. */
 .tricks select.red { border-left: 6px solid var(--ps-piece-red); }
