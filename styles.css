@@ -55,7 +55,9 @@ select { cursor: pointer; padding: 0 24px 0 6px; }
   color: var(--ps-faint);
   flex: none;
   height: var(--ps-control-h);
-  padding: 0 4px;
+  margin-right: -6px;
+  padding: 0;
+  width: 32px;
 }
 
 .dog .remove svg { display: block; }
@@ -144,6 +146,29 @@ select { cursor: pointer; padding: 0 24px 0 6px; }
 .best ul { color: var(--ps-text); font-size: var(--ps-text-md); line-height: 1.45; margin: 6px 0 0; padding-left: 18px; }
 .best li { margin-bottom: 4px; }
 .stats { color: var(--ps-muted); font-size: var(--ps-text-sm); }
+
+/* The best move in brief, along the bottom of the screen until the panel comes into view. */
+.peek {
+  align-items: center;
+  background: var(--ps-surface);
+  border: 1px solid var(--ps-success);
+  border-radius: var(--ps-radius-lg);
+  bottom: calc(var(--ps-space-2) + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.25);
+  color: var(--ps-ink);
+  display: flex;
+  gap: 2px var(--ps-space-3);
+  flex-wrap: wrap;
+  justify-content: space-between;
+  left: 50%;
+  max-width: calc(var(--ps-width) - 2 * var(--ps-space-3));
+  padding: 10px var(--ps-space-4);
+  position: fixed;
+  text-decoration: none;
+  transform: translateX(-50%);
+  width: calc(100% - 2 * var(--ps-space-3));
+  z-index: 5;
+}
 
 .chip { border-radius: 50%; display: inline-block; height: 12px; margin-right: 8px; vertical-align: 1px; width: 12px; }
 .chip.red { background: var(--ps-piece-red); }

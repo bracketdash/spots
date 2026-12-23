@@ -6,7 +6,7 @@ A helper for Spots, the push-your-luck dice game about dogs (a commercial game: 
 2. Choose each of your unscored dogs by name, then tap the spaces that already have a die. For a dog that isn't in the list, choose *Custom dog…* and set its spaces and paw prints. *+ Add a dog* adds a row, up to six dog cards counting the ones you've scored.
 3. Choose the six tricks in play, and flip each one face down once it's been used.
 4. Set your buried dice and the spots they show, your treats, how many dogs you've scored, and the dog on top of the deck if you can see it.
-5. The best move appears underneath, with what to expect from it (spaces filled, treats, the chance to bust) and tips on when to stop rolling and when to spend a treat.
+5. The best move appears underneath, and in brief along the bottom of the screen while you're further up, with what to expect from it (spaces filled, treats, the chance to bust) and tips on when to stop rolling and when to spend a treat.
 
 If something can't be right (more spots than the buried dice could show, say), the line under the fields turns red and says why. Start over goes back to a first game's setup, and everything is saved in your browser.
 

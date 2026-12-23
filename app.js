@@ -6,7 +6,7 @@
   const el = {
     dogs: $('#dogs'), addDog: $('#add-dog'), tricks: $('#tricks'),
     buried: $('#buried'), yard: $('#yard'), treats: $('#treats'), scored: $('#scored'), top: $('#top'), pawCount: $('#paw-count'),
-    message: $('#message'), best: $('#best'),
+    message: $('#message'), best: $('#best'), peek: $('#peek'),
   };
   const STORE = 'spots-helper/v2', OLD_STORE = 'spots-helper/v1';
   const CUSTOM_SPACES = 4;               // space dropdowns for a custom dog
@@ -170,6 +170,7 @@
   function renderAdvice() {
     const issue = problem();
     el.best.hidden = true;
+    el.peek.hidden = true;
     if (issue) {
       const bad = !/^Choose /.test(issue);
       el.message.className = 'message' + (bad ? ' invalid' : '');
@@ -194,12 +195,25 @@
       + `<div class="trick"><span class="chip ${best.color}"></span>${best.name}</div>`
       + `<div class="stats">${stats(best)}</div>`
       + `<ul>${best.tips.map(t => `<li>${t}</li>`).join('')}</ul>`;
+    el.peek.innerHTML = `<span><span class="chip ${best.color}"></span><span class="ps-sr-only">Best move: </span><b>${best.name}</b></span> <span class="stats">${stats(best)}</span>`;
+    showPeek();
     if (pick.reset) {
       const li = document.createElement('li');
       li.textContent = `Only ${TRICK[pick.reset].name} is face up, so first flip every trick face up and put a treat on ${TRICK[pick.reset].name}.`;
       el.best.querySelector('ul').prepend(li);
     }
   }
+
+  /** While the best move is below the screen, it's summed up in a bar along the bottom. */
+  function showPeek() {
+    el.peek.hidden = el.best.hidden || el.best.getBoundingClientRect().top < window.innerHeight - 60;
+  }
+  window.addEventListener('scroll', showPeek, { passive: true });
+  window.addEventListener('resize', showPeek);
+  el.peek.addEventListener('click', e => {
+    e.preventDefault();
+    el.best.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  });
 
   /** The expected numbers for a move, in plain words. */
   function stats(m) {
